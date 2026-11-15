@@ -1,0 +1,84 @@
+{
+ "scrollY": 0,
+ "vw": 390,
+ "vh": 664,
+ "docH": 2359,
+ "rects": {
+  "حدّد موعد التسليم": {
+   "x": 34,
+   "y": 444.5,
+   "w": 270,
+   "h": 24,
+   "fixed": false
+  },
+  "مثال: مكتبة الملك فهد العامة": {
+   "x": 34,
+   "y": 552.5,
+   "w": 270,
+   "h": 42,
+   "fixed": false
+  },
+  "التاريخ": {
+   "x": 34,
+   "y": 604.5,
+   "w": 270,
+   "h": 64,
+   "fixed": false
+  },
+  "الوقت": {
+   "x": 34,
+   "y": 678.5,
+   "w": 270,
+   "h": 16,
+   "fixed": false
+  },
+  "مدة الإعارة": {
+   "x": 34,
+   "y": 750.5,
+   "w": 270,
+   "h": 16,
+   "fixed": false
+  },
+  "حفظ الموعد": {
+   "x": 34,
+   "y": 827.5,
+   "w": 270,
+   "h": 44,
+   "fixed": false
+  }
+ },
+ "fixed": [
+  {
+   "tag": "HEADER",
+   "cls": "sticky top-0 z-40 border-b border-white/60 bg-white/75 backd",
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 64
+  },
+  {
+   "tag": "NAV",
+   "cls": "fixed inset-x-0 bottom-0 z-50 md:hidden",
+   "x": 0,
+   "y": 591.5,
+   "w": 390,
+   "h": 72.5
+  },
+  {
+   "tag": "DIV",
+   "cls": "fixed inset-0 z-[60] bg-night/40 backdrop-blur-sm transition",
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 664
+  },
+  {
+   "tag": "ASIDE",
+   "cls": "fixed inset-y-0 right-0 z-[61] flex w-[82vw] max-w-[320px] f",
+   "x": 390,
+   "y": 0,
+   "w": 319.796875,
+   "h": 664
+  }
+ ]
+}

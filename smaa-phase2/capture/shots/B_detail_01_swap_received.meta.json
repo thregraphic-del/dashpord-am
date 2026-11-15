@@ -1,0 +1,63 @@
+{
+ "scrollY": 892,
+ "vw": 390,
+ "vh": 664,
+ "docH": 1952,
+ "rects": {
+  "اكتب رسالة...": {
+   "x": 85,
+   "y": 1049.5,
+   "w": 276,
+   "h": 48,
+   "fixed": false
+  },
+  "رسائل من الشمال": {
+   "x": 128.296875,
+   "y": 931.5,
+   "w": 84.421875,
+   "h": 16,
+   "fixed": false
+  },
+  "اختر كتاباً للتبديل": {
+   "x": 33,
+   "y": 614.5,
+   "w": 127.796875,
+   "h": 34,
+   "fixed": false
+  }
+ },
+ "fixed": [
+  {
+   "tag": "HEADER",
+   "cls": "sticky top-0 z-40 border-b border-white/60 bg-white/75 backd",
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 64
+  },
+  {
+   "tag": "NAV",
+   "cls": "fixed inset-x-0 bottom-0 z-50 md:hidden",
+   "x": 0,
+   "y": 591.5,
+   "w": 390,
+   "h": 72.5
+  },
+  {
+   "tag": "DIV",
+   "cls": "fixed inset-0 z-[60] bg-night/40 backdrop-blur-sm transition",
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 664
+  },
+  {
+   "tag": "ASIDE",
+   "cls": "fixed inset-y-0 right-0 z-[61] flex w-[82vw] max-w-[320px] f",
+   "x": 390,
+   "y": 0,
+   "w": 319.796875,
+   "h": 664
+  }
+ ]
+}

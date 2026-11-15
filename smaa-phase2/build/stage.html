@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>SMAA Tutorial Stage</title>
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(../fonts/plex/files/ibm-plex-sans-arabic-arabic-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:500;src:url(../fonts/plex/files/ibm-plex-sans-arabic-arabic-500-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(../fonts/plex/files/ibm-plex-sans-arabic-arabic-600-normal.woff2)}
+@font-face{font-family:Plex;font-weight:700;src:url(../fonts/plex/files/ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+@font-face{font-family:PlexL;font-weight:400;src:url(../fonts/plex/files/ibm-plex-sans-arabic-latin-400-normal.woff2)}
+@font-face{font-family:PlexL;font-weight:700;src:url(../fonts/plex/files/ibm-plex-sans-arabic-latin-700-normal.woff2)}
+:root{--p:#8755F3;--p6:#7A45E8;--p7:#6535C7;--p4:#A87DF6;--l50:#FAF6FF;--l100:#F3E8FF;--ink:#11164D}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FAF6FF;font-family:PlexL,Plex,sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(170deg,#FFFFFF 0%,#FAF6FF 45%,#F1E6FF 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+#b1{width:700px;height:700px;background:#E3D2FF;left:-260px;top:-180px}
+#b2{width:640px;height:640px;background:#D9C4FF;right:-240px;top:900px}
+#b3{width:520px;height:520px;background:#F0E4FF;left:200px;top:1500px}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(135,85,243,.10) 2px,transparent 2.5px);background-size:46px 46px;opacity:.6}
+#hero{position:absolute;width:560px;left:260px;top:300px;opacity:0}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#phoneWrap{position:absolute;left:0;top:0;width:414px;height:868px;transform-origin:0 0;perspective:2200px}
+#shadow{position:absolute;left:30px;top:830px;width:354px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(70,30,150,.35),rgba(70,30,150,0));filter:blur(8px)}
+#phone{position:absolute;inset:0;transform-style:preserve-3d;border-radius:64px}
+#frame{position:absolute;inset:0;border-radius:64px;background:linear-gradient(145deg,#3b3258 0%,#141022 30%,#26203c 60%,#0d0a18 100%);box-shadow:0 40px 80px -20px rgba(60,20,140,.45),0 0 0 2px #5a4f7c inset,0 0 0 5px #0b0914 inset}
+.btn{position:absolute;background:linear-gradient(90deg,#2a2340,#4a4068);border-radius:3px}
+#screen{position:absolute;left:12px;top:12px;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#fff}
+#island{position:absolute;top:11px;left:135px;width:120px;height:34px;border-radius:20px;background:#000;z-index:20}
+#status{position:absolute;top:0;left:0;right:0;height:47px;z-index:19;background:#fff;font-family:Plex;font-weight:700;font-size:16px;color:#111}
+#status .tm{position:absolute;right:38px;top:15px}
+#status .ic{position:absolute;left:30px;top:16px;display:flex;gap:6px;align-items:center}
+#vp{position:absolute;top:47px;left:0;width:390px;height:664px;overflow:hidden;background:#fff}
+.lyr{position:absolute;inset:0;overflow:hidden}
+.lyr img{position:absolute;left:0;top:0;width:390px}
+.lyr img.flat{height:664px}
+#safari{position:absolute;top:711px;left:0;right:0;height:133px;background:#fff;z-index:18;border-top:1px solid #eee}
+#safari .pill{position:absolute;left:95px;top:22px;width:200px;height:48px;border-radius:24px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.10);display:flex;align-items:center;justify-content:center;font:600 19px PlexL;color:#111;direction:ltr}
+#safari .hb{position:absolute;left:128px;top:118px;width:134px;height:5px;border-radius:3px;background:#111}
+#ovl{position:absolute;inset:0;z-index:15;pointer-events:none}
+#glare{position:absolute;inset:0;border-radius:52px;z-index:30;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06) 100%)}
+.ring{position:absolute;border:3.5px solid var(--p);border-radius:16px;box-shadow:0 0 0 6px rgba(135,85,243,.18),0 0 24px rgba(135,85,243,.45)}
+.finger{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.95),rgba(235,228,255,.75));border:2px solid rgba(135,85,243,.55);box-shadow:0 8px 20px rgba(60,20,140,.35)}
+.ripple{position:absolute;border-radius:50%;border:3px solid var(--p);margin:0}
+#topfade{position:absolute;left:0;right:0;top:0;height:250px;background:linear-gradient(180deg,rgba(250,246,255,.96) 0%,rgba(250,246,255,.88) 55%,rgba(250,246,255,0) 100%)}
+#title{position:absolute;top:58px;left:0;right:0;display:flex;justify-content:center}
+#title .pill{display:flex;align-items:center;gap:16px;padding:14px 30px 14px 18px;border-radius:40px;background:linear-gradient(135deg,#7A45E8,#8755F3 55%,#A87DF6);color:#fff;font:700 38px Plex;box-shadow:0 14px 34px -12px rgba(101,53,199,.6)}
+#title .num{min-width:54px;height:54px;border-radius:27px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font:700 28px PlexL}
+#label{position:absolute;top:148px;left:0;right:0;display:flex;justify-content:center}
+#label .chip{padding:10px 26px;border-radius:30px;background:#fff;color:var(--ink);font:600 31px Plex;border:2px solid #E6D9FF;box-shadow:0 10px 26px -14px rgba(101,53,199,.45)}
+#label .chip b{color:var(--p6);font-weight:700}
+#subs{position:absolute;left:60px;right:60px;top:1490px;height:170px;display:flex;align-items:center;justify-content:center}
+#subs .box{max-width:960px;padding:16px 34px;border-radius:28px;background:rgba(17,22,77,.82);color:#fff;font:600 44px/1.45 Plex;text-align:center;box-shadow:0 18px 40px -18px rgba(17,22,77,.6)}
+#subs .em{color:#CDB4FF;font-weight:700}
+#concept{position:absolute;left:70px;top:300px;width:940px;height:1120px;border-radius:48px;background:rgba(255,255,255,.92);border:3px dashed #C9B1FF;box-shadow:0 30px 70px -30px rgba(101,53,199,.5);opacity:0;overflow:hidden}
+#concept .tag{position:absolute;top:26px;right:28px;padding:8px 20px;border-radius:20px;background:#F3E8FF;color:var(--p7);font:700 26px Plex}
+#concept .ttl{position:absolute;top:110px;left:0;right:0;text-align:center;font:700 58px Plex;color:var(--ink)}
+#concept .sub{position:absolute;top:196px;left:0;right:0;text-align:center;font:500 36px Plex;color:#5b4a8a}
+.reader{position:absolute;width:210px;text-align:center;font:700 30px Plex;color:var(--ink)}
+.reader .av{width:170px;height:170px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.bk{position:absolute;width:150px;height:220px;border-radius:6px 12px 12px 6px;background-size:cover;background-position:center;box-shadow:12px 18px 30px rgba(40,20,90,.35)}
+#arrows{position:absolute;inset:0}
+#pin{position:absolute;left:0;right:0;top:300px;text-align:center;font:700 34px Plex;color:var(--p7);opacity:0}
+#endcard{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:330px}
+#endcard .logo{width:300px;height:300px;border-radius:70px;background:#fff;box-shadow:0 30px 70px -25px rgba(101,53,199,.55);display:flex;align-items:center;justify-content:center}
+#endcard .logo img{width:250px}
+#endcard h1{margin-top:50px;font:700 96px Plex;color:var(--p7)}
+#endcard .tag{margin-top:14px;font:600 54px Plex;color:var(--ink);display:flex;gap:26px}
+#endcard .tag span{opacity:0}
+#endcard .url{margin-top:60px;padding:18px 54px;border-radius:50px;background:linear-gradient(135deg,#7A45E8,#8755F3 55%,#A87DF6);color:#fff;font:700 58px PlexL;direction:ltr;box-shadow:0 20px 40px -18px rgba(101,53,199,.7)}
+#endcard .soc{margin-top:56px;display:flex;gap:34px;font:600 32px PlexL;color:var(--ink);direction:ltr}
+#endcard .soc div{display:flex;align-items:center;gap:12px;padding:12px 24px;border-radius:30px;background:#fff;border:2px solid #E6D9FF}
+#intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:300px;opacity:0}
+#intro .logo{width:260px;height:260px;border-radius:64px;background:#fff;box-shadow:0 30px 70px -25px rgba(101,53,199,.55);display:flex;align-items:center;justify-content:center}
+#intro .logo img{width:220px}
+#intro h1{margin-top:40px;font:700 100px Plex;color:var(--p7)}
+#intro p{margin-top:6px;font:600 52px Plex;color:#7c5fc4}
+#fadeout{position:absolute;inset:0;background:#FAF6FF;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+  <div id="dots"></div>
+  <img id="hero" src="../brand/header_image.png">
+  <div id="intro"><div class="logo"><img src="../brand/brand-logo.png"></div><h1>تبادل الكتب</h1><p>اقرأ. شارك. استمتع.</p></div>
+  <div id="cam">
+    <div id="phoneWrap">
+      <div id="shadow"></div>
+      <div id="phone">
+        <div id="frame"></div>
+        <div class="btn" style="left:-4px;top:170px;width:5px;height:34px"></div>
+        <div class="btn" style="left:-4px;top:230px;width:5px;height:64px"></div>
+        <div class="btn" style="left:-4px;top:306px;width:5px;height:64px"></div>
+        <div class="btn" style="right:-4px;top:250px;width:5px;height:100px"></div>
+        <div id="screen">
+          <div id="island"></div>
+          <div id="status"><span class="tm">٩:٤١</span><span class="ic">
+            <svg width="26" height="13" viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#111" opacity=".5"/><rect x="2" y="2" width="16" height="9" rx="2" fill="#111"/><rect x="23.5" y="4" width="2" height="5" rx="1" fill="#111" opacity=".5"/></svg>
+            <svg width="18" height="13" viewBox="0 0 18 13"><path d="M9 12.5l2.6-3.2a4 4 0 0 0-5.2 0zM3.6 6.8a8 8 0 0 1 10.8 0l1.6-2a10.6 10.6 0 0 0-14 0zM.4 3.3a13 13 0 0 1 17.2 0" fill="#111"/></svg>
+            <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#111"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+          </span></div>
+          <div id="vp"><div class="lyr" id="L0"></div><div class="lyr" id="L1"></div><div id="ovl"></div></div>
+          <div id="safari"><div class="pill">smaa.site</div><div class="hb"></div></div>
+          <div id="glare"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="concept"><div class="tag">رسم توضيحي — ليس من واجهة الموقع</div><div class="ttl"></div><div class="sub"></div><div id="pin"></div><svg id="arrows" viewBox="0 0 940 1120"></svg></div>
+  <div id="endcard"><div class="logo"><img src="../brand/brand-logo.png"></div><h1>تبادل الكتب</h1>
+    <div class="tag"><span>اقرأ.</span><span>شارك.</span><span>استمتع.</span></div>
+    <div class="url">smaa.site</div>
+    <div class="soc"><div>♪ @sma.2030</div><div>◎ sma.a2030</div></div></div>
+  <div id="topfade"></div>
+  <div id="title"></div>
+  <div id="label"></div>
+  <div id="subs"></div>
+  <div id="fadeout"></div>
+</div>
+<script src="data.js"></script>
+<script src="scenes.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>

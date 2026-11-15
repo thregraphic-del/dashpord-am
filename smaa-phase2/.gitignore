@@ -1,0 +1,3 @@
+build/frames/
+capture/state_*.json
+*.log

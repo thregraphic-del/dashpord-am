@@ -1,0 +1,83 @@
+{
+ "scrollY": 0,
+ "vw": 390,
+ "vh": 664,
+ "docH": 1640,
+ "rects": {
+  "الاسم الكامل": {
+   "x": 45,
+   "y": 313,
+   "w": 300,
+   "h": 46,
+   "fixed": false
+  },
+  "you@example.com": {
+   "x": 45,
+   "y": 401,
+   "w": 300,
+   "h": 46,
+   "fixed": false
+  },
+  "05xxxxxxxx": {
+   "x": 45,
+   "y": 489,
+   "w": 300,
+   "h": 46,
+   "fixed": false
+  },
+  "ذكر": {
+   "x": 201,
+   "y": 577,
+   "w": 144,
+   "h": 46,
+   "fixed": false
+  },
+  "أنثى": {
+   "x": 45,
+   "y": 577,
+   "w": 144,
+   "h": 46,
+   "fixed": false
+  },
+  "6 أحرف على الأقل": {
+   "x": 45,
+   "y": 665,
+   "w": 300,
+   "h": 46,
+   "fixed": false
+  },
+  "إنشاء الحساب": {
+   "x": 45,
+   "y": 727,
+   "w": 300,
+   "h": 44,
+   "fixed": false
+  }
+ },
+ "fixed": [
+  {
+   "tag": "HEADER",
+   "cls": "sticky top-0 z-40 border-b border-white/60 bg-white/75 backd",
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 64
+  },
+  {
+   "tag": "DIV",
+   "cls": "fixed inset-0 z-[60] bg-night/40 backdrop-blur-sm transition",
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 664
+  },
+  {
+   "tag": "ASIDE",
+   "cls": "fixed inset-y-0 right-0 z-[61] flex w-[82vw] max-w-[320px] f",
+   "x": 390,
+   "y": 0,
+   "w": 319.796875,
+   "h": 664
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "scrollY": 930,
+ "vw": 390,
+ "vh": 664,
+ "docH": 2159,
+ "rects": {
+  "اختر كتاباً للتبديل": {
+   "x": 33,
+   "y": 929.5,
+   "w": 127.796875,
+   "h": 34,
+   "fixed": false
+  },
+  "رسائل من الشمال": {
+   "x": 52,
+   "y": 1260.5,
+   "w": 234,
+   "h": 20,
+   "fixed": true
+  },
+  "عرض كل كتب نورة": {
+   "x": 41,
+   "y": 1339.5,
+   "w": 308,
+   "h": 20,
+   "fixed": true
+  },
+  "اقترح التبديل": {
+   "x": 166.328125,
+   "y": 1392.5,
+   "w": 182.671875,
+   "h": 46,
+   "fixed": true
+  },
+  "إلغاء": {
+   "x": 41,
+   "y": 1392.5,
+   "w": 113.328125,
+   "h": 46,
+   "fixed": true
+  }
+ },
+ "fixed": [
+  {
+   "tag": "HEADER",
+   "cls": "sticky top-0 z-40 border-b border-white/60 bg-white/75 backd",
+   "x": 0,
+   "y": -930,
+   "w": 390,
+   "h": 64
+  },
+  {
+   "tag": "DIV",
+   "cls": "fixed inset-0 z-50 flex items-center justify-center bg-night",
+   "x": 0,
+   "y": 20,
+   "w": 390,
+   "h": 644
+  },
+  {
+   "tag": "DIV",
+   "cls": "fixed inset-0 z-[60] bg-night/40 backdrop-blur-sm transition",
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 664
+  },
+  {
+   "tag": "ASIDE",
+   "cls": "fixed inset-y-0 right-0 z-[61] flex w-[82vw] max-w-[320px] f",
+   "x": 390,
+   "y": 0,
+   "w": 319.796875,
+   "h": 664
+  }
+ ]
+}
