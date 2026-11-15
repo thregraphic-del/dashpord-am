@@ -303,24 +303,24 @@
 
   // ───────── Scene 12 — chat ─────────
   const s12 = SC(12);
-  const ch = shot(s12.start, 'A_chat_01_empty', { sc: 760 });
-  scrollTo(ch, s12.start + .4, 1069, 1.6);
+  const ch = shot(s12.start, 'A_chat_01_empty', { sc: 700 });
+  scrollTo(ch, s12.start + .4, 880, 1.6);
   camk(s12.start, 1.15, 195, 330, 1.0);
-  ring(w(12, 'محادثة') - .1, w(12, 'اكتب') - .2, [16, 120, 358, 330], { rad: 22 });
+  ring(w(12, 'محادثة') - .1, w(12, 'اكتب') - .2, [16, 905, 358, 410], { page: true, rad: 22 });
   lab(w(12, 'وتحت'), w(12, 'اكتب') - .1, '💬 محادثة خاصة بينكم');
   const rMsg = Rp('A_chat_02_typed', 'اكتب رسالة...');
-  camk(w(12, 'اكتب') - .3, 1.6, 195, cy(rMsg) - 1069, 1.0);
+  camk(w(12, 'اكتب') - .3, 1.6, 195, cy(rMsg) - 880, 1.0);
   tap(w(12, 'اكتب') - .1, cx(rMsg), cy(rMsg), { page: true });
   rv(ch, 'A_chat_02_typed', rMsg, w(12, 'رسالتك'), 1.0);
   lab(w(12, 'اكتب'), w(12, 'ولو') - .1, `اكتب رسالتك ← ${'<b>سهم الإرسال</b>'}`);
   const rSend = Rp('A_chat_03_sent', 'إرسال');
   ring(w(12, 'سهم') - .3, w(12, 'الإرسال') + .4, rSend, { page: true, rad: 30 });
   tapR(w(12, 'الإرسال') + .05, rSend, { page: true });
-  shot(w(12, 'الإرسال') + .35, 'A_chat_03_sent', { d: .3 }); sfx.push({ t: w(12, 'الإرسال') + .35, name: 'notification', g: .35 });
+  shot(w(12, 'الإرسال') + .35, 'A_chat_03_sent', { d: .3, sc: 880 }); sfx.push({ t: w(12, 'الإرسال') + .35, name: 'notification', g: .35 });
   camk(w(12, 'الإرسال') + .4, 1.25, 195, 250, 1.0);
   const rCancel = R('A_chat_01_empty', 'إلغاء الطلب');
-  camk(w(12, 'ولو'), 1.6, 195, cy(rCancel), 1.0);
-  ring(w(12, 'تلغي') - .2, s12.ve + .3, rCancel, { rad: 18 });
+  camk(w(12, 'ولو'), 1.6, 195, cy(rCancel) + 1069 - 880, 1.0);
+  ring(w(12, 'تلغي') - .2, s12.ve + .3, Rp('A_chat_01_empty', 'إلغاء الطلب'), { page: true, rad: 18 });
   lab(w(12, 'ولو'), s12.ve + .3, `ولو احتجت: ${B('إلغاء الطلب')}`);
 
   // ───────── Scene 13 — alternative book exchange ─────────
@@ -328,7 +328,7 @@
   concepts.push({ type: 'swap', t0: s13.start + .2, tb: w(13, 'الاستعارة') - .1, te: w(13, 'أما') - .1, t1: w(13, 'المحادثة') - .3, n1: 'القارئ الأول', n2: 'القارئ الثاني' });
   phone.push({ t: s13.start, o: 0, s: .9, y: 120, d: .6 }, { t: w(13, 'المحادثة') - .5, o: 1, s: 1, y: 0, d: .8 });
   sfx.push({ t: w(13, 'الاستعارة') + .3, name: 'book_slide', g: .6 }, { t: w(13, 'الاستعارة') + 1.9, name: 'book_slide', g: .5 }, { t: w(13, 'أما') + .4, name: 'book_slide', g: .7 }, { t: w(13, 'التبادل') + .1, name: 'success_chime', g: .3 });
-  const sw = shot(w(13, 'المحادثة') - .5, 'A_chat_03_sent', { tr: 'cut', sc: 1069 });
+  const sw = shot(w(13, 'المحادثة') - .5, 'A_chat_03_sent', { tr: 'cut', sc: 880 });
   scrollTo(sw, w(13, 'المحادثة') + .2, 850, 1.0);
   const rSwapBtn = Rp('A_chat_03_sent', 'اختر كتاباً للتبديل');
   camk(w(13, 'المحادثة') + .2, 1.9, cx(rSwapBtn), cy(rSwapBtn) - 850, 1.0);
