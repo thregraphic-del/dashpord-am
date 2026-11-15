@@ -1,0 +1,23 @@
+const { chromium, devices } = require('playwright');
+const fs=require('fs'); const OUT=process.argv[2]; fs.mkdirSync(OUT+'/video',{recursive:true});
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ ...devices['iPhone 13'], locale:'ar-SA', recordVideo:{dir:OUT+'/video', size:{width:390,height:844}} });
+  const p = await ctx.newPage(); const s=async n=>{await p.waitForTimeout(1200); await p.screenshot({path:`${OUT}/${n}.png`});};
+  await p.goto('https://smaa.site/', {waitUntil:'load'}); await p.waitForTimeout(9000);
+  for (let y=0;y<=2400;y+=60){ await p.evaluate(v=>window.scrollTo(0,v),y); await p.waitForTimeout(60);} await p.waitForTimeout(800);
+  await p.evaluate(()=>window.scrollTo({top:0,behavior:'smooth'})); await p.waitForTimeout(1500);
+  await p.getByRole('button',{name:'التصنيف'}).click(); await p.waitForTimeout(900); await s('home_category_dropdown');
+  await p.getByText('روايات',{exact:true}).first().click(); await p.waitForTimeout(2000); await s('home_filtered_novels');
+  await p.getByText('إلغاء الفلاتر').first().click().catch(()=>{}); await p.waitForTimeout(1500);
+  await p.getByRole('button',{name:'الحالة'}).click(); await p.waitForTimeout(900); await s('home_status_dropdown'); await p.keyboard.press('Escape'); await p.mouse.click(5,300);
+  const s1=p.getByPlaceholder('ابحث عن كتاب أو مؤلف...'); await s1.click(); await s1.type('xyzxyz',{delay:80}); await p.waitForTimeout(2000); await s('home_search_no_results'); await s1.fill(''); await p.waitForTimeout(1500);
+  const card = p.locator('div.group').filter({ hasText: 'أبابيل' }).first(); await card.scrollIntoViewIfNeeded(); await p.waitForTimeout(600); await s('home_cards_closeup');
+  await card.locator('img').nth(1).click({force:true}); await p.waitForTimeout(3000); await s('book_modal_top');
+  await p.evaluate(() => { document.querySelectorAll('[role=dialog] *').forEach(e=>{ if(e.scrollHeight>e.clientHeight+50) e.scrollTo({top:e.scrollHeight,behavior:'smooth'}); }); }); await p.waitForTimeout(2000); await s('book_modal_bottom');
+  await p.getByRole('button',{name:'إغلاق'}).first().click(); await p.waitForTimeout(1000);
+  await p.goto('https://smaa.site/signup',{waitUntil:'load'}); await p.waitForTimeout(5000); await s('signup');
+  await p.goto('https://smaa.site/login',{waitUntil:'load'}); await p.waitForTimeout(5000); await s('login');
+  await p.getByText('نسيت كلمة المرور؟').first().click(); await p.waitForTimeout(4000); await s('forgot_password');
+  await p.goto('https://smaa.site/reset-password',{waitUntil:'load'}); await p.waitForTimeout(5000); await s('reset_password_invalid_link');
+  await ctx.close(); await b.close(); })();
