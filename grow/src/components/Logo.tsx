@@ -15,9 +15,9 @@ export function Logo({ href = "/", light = false }: { href?: string; light?: boo
   return (
     <Link href={href} className="flex items-center gap-2.5" aria-label="GROW">
       <LogoMark />
-      <span className="ltr flex flex-col leading-none">
+      <span className="ltr hidden flex-col leading-none sm:flex">
         <span className={`text-xl font-black tracking-[0.18em] ${light ? "text-white" : "text-brand-900"}`}>GROW</span>
-        <span className={`text-[10px] font-semibold tracking-wide ${light ? "text-sprout" : "text-brand-600"}`}>Join. Complete. Earn.</span>
+        <span className={`hidden text-[10px] font-semibold tracking-wide sm:block ${light ? "text-sprout" : "text-brand-600"}`}>Join. Complete. Earn.</span>
       </span>
     </Link>
   );

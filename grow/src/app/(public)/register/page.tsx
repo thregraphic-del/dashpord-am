@@ -10,7 +10,7 @@ export default async function RegisterPage() {
   return (
     <AuthCard title={t.auth.registerTitle} subtitle={t.auth.registerSubtitle}
       footer={<>{t.auth.haveAccount} <Link href="/login" className="font-bold text-brand-700">{t.common.login}</Link></>}>
-      <RegisterForm t={{ auth: t.auth, errors: t.errors, common: t.common, nav: t.nav }} />
+      <RegisterForm t={{ auth: t.auth, errors: t.errors, common: t.common, nav: t.nav, meta: t.meta }} />
     </AuthCard>
   );
 }

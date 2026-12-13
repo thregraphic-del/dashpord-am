@@ -17,14 +17,14 @@ export async function SiteHeader() {
           <a href="/#features" className="rounded-lg px-3 py-2 hover:bg-slate-100">{t.nav.features}</a>
           <a href="/#faq" className="rounded-lg px-3 py-2 hover:bg-slate-100">{t.nav.faq}</a>
         </nav>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-0.5 sm:gap-1.5">
           <LocaleSwitch />
           {signedIn ? (
             <Link href="/dashboard" className="btn-primary btn-sm">{t.nav.dashboard}</Link>
           ) : (
             <>
-              <Link href="/login" className="btn-ghost btn-sm">{t.common.login}</Link>
-              <Link href="/register" className="btn-primary btn-sm">{t.common.register}</Link>
+              <Link href="/login" className="btn-ghost btn-sm whitespace-nowrap">{t.common.login}</Link>
+              <Link href="/register" className="btn-primary btn-sm whitespace-nowrap">{t.common.register}</Link>
             </>
           )}
         </div>

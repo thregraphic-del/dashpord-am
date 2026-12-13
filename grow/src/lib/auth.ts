@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/env";
 
 export type Profile = {
   id: string; member_no: string; full_name: string; email: string; phone: string; phone_verified: boolean;
@@ -11,6 +12,7 @@ export type Profile = {
 export type AdminRole = "super_admin" | "admin" | "reviewer";
 
 export const getSession = cache(async () => {
+  if (!isSupabaseConfigured()) redirect("/login");   // login page explains the missing configuration
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { supabase, user: null, profile: null, adminRole: null as AdminRole | null };

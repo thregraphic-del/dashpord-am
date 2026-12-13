@@ -13,7 +13,7 @@ const COUNTRY_CODES = [
   ["+90", "🇹🇷 +90"], ["+44", "🇬🇧 +44"], ["+1", "🇺🇸 +1"],
 ];
 
-export function RegisterForm({ t }: { t: Pick<Dict, "auth" | "errors" | "common" | "nav"> }) {
+export function RegisterForm({ t }: { t: Pick<Dict, "auth" | "errors" | "common" | "nav" | "meta"> }) {
   const [state, action] = useActionState(registerAction, null);
   const [tiktok, setTiktok] = useState("");
   const [check, setCheck] = useState<"idle" | "invalid" | "checking" | "available" | "taken">("idle");
@@ -82,7 +82,7 @@ export function RegisterForm({ t }: { t: Pick<Dict, "auth" | "errors" | "common"
       <label className="flex items-start gap-2 text-sm">
         <input type="checkbox" name="terms" required className="mt-0.5 size-4 accent-brand-600" />
         <span>
-          {t.auth.terms} (<Link href="/terms" target="_blank" className="font-semibold text-brand-700 underline">{t.nav.terms}</Link>،{" "}
+          {t.auth.terms} (<Link href="/terms" target="_blank" className="font-semibold text-brand-700 underline">{t.nav.terms}</Link>{t.meta.dir === "rtl" ? "،" : ","}{" "}
           <Link href="/privacy" target="_blank" className="font-semibold text-brand-700 underline">{t.nav.privacy}</Link>)
         </span>
       </label>
