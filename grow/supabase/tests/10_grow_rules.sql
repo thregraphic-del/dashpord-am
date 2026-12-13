@@ -262,6 +262,20 @@ select tests.assert((select held_balance from wallets where user_id = current_se
 select tests.assert((select total_withdrawn from wallets where user_id = current_setting('t.a')::uuid) = 10, 'withdrawn total');
 select tests.assert((select payment_reference from withdrawal_requests where id = current_setting('t.wd')::uuid) = 'TRX-2026-0001', 'reference stored');
 
+-- encrypted IBAN: not selectable by anyone through the API; managers reveal via audited RPC
+set role authenticated;
+select set_config('request.jwt.claim.sub', current_setting('t.a'), false);
+select tests.expect_error($$select iban_encrypted from withdrawal_requests$$, 'permission denied');
+select tests.assert((select count(*) from withdrawal_requests) = 1, 'member reads own withdrawal (safe columns)');
+select tests.expect_error(format($$select admin_reveal_bank_details(%L)$$, current_setting('t.wd')), 'forbidden');
+select set_config('request.jwt.claim.sub', current_setting('t.admin'), false);
+select tests.assert(admin_reveal_bank_details(current_setting('t.wd')::uuid) = 'v1:iv:tag:data', 'manager can reveal');
+reset role;
+select tests.assert(exists (select 1 from audit_logs where action = 'bank_details_viewed'), 'bank view audited');
+
+-- reward locked after distribution
+select tests.expect_error(format($$update tasks set reward_amount = 5 where id = %L$$, :'task_id'), 'reward_locked_after_distribution');
+
 -- reject returns the money
 set role authenticated;
 select set_config('request.jwt.claim.sub', current_setting('t.admin'), false);
@@ -318,6 +332,13 @@ select complete_notification(current_setting('t.nid')::uuid, 'failed', null, 'ti
 reset role;
 select tests.assert((select status from notification_logs where id = current_setting('t.nid')::uuid) = 'failed', 'gives up after max attempts');
 
+-- permanent failure (e.g. template missing) is not retried
+select set_config('t.nid2', (select id::text from notification_logs where status = 'processing' limit 1), false);
+set role service_role;
+select complete_notification(current_setting('t.nid2')::uuid, 'failed', null, 'template missing', true);
+reset role;
+select tests.assert((select status from notification_logs where id = current_setting('t.nid2')::uuid) = 'failed', 'permanent failure not retried');
+
 -- reminders
 update task_assignments set assigned_at = now() - interval '25 hours' where task_id = :'task_id';
 set role service_role;
@@ -325,6 +346,16 @@ select enqueue_due_reminders() as reminders \gset
 select enqueue_due_reminders() as reminders_again \gset
 reset role;
 select tests.assert(:reminders > 0 and :reminders_again = 0, 'reminders sent once');
+
+-- phone verification is copied only when Auth confirmed the same number
+update auth.users set phone = '966500000000', phone_confirmed_at = now() where id = current_setting('t.a')::uuid;
+set role authenticated;
+select set_config('request.jwt.claim.sub', current_setting('t.a'), false);
+select tests.assert(sync_phone_verification(), 'phone verified when auth confirms same number');
+update profiles set phone = '+966599999999' where id = auth.uid();
+select tests.assert(not (select phone_verified from profiles where id = auth.uid()), 'changing phone resets verification');
+select tests.assert(not sync_phone_verification(), 'different number is not verified');
+reset role;
 
 -- stats
 set role authenticated;

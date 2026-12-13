@@ -305,6 +305,18 @@ end $$;
 create trigger tasks_audit after insert or update or delete on public.tasks
   for each row execute function public._audit_task_row();
 
+-- reward cannot change once members were assigned (they were promised that amount)
+create or replace function public._lock_task_reward()
+returns trigger language plpgsql as $$
+begin
+  if old.assigned_count > 0 and new.reward_amount <> old.reward_amount then
+    raise exception 'reward_locked_after_distribution' using errcode = '22023';
+  end if;
+  return new;
+end $$;
+create trigger tasks_lock_reward before update of reward_amount on public.tasks
+  for each row execute function public._lock_task_reward();
+
 create table public.distribution_batches (
   id             uuid primary key default gen_random_uuid(),
   task_id        uuid not null references public.tasks (id) on delete cascade,
@@ -773,6 +785,22 @@ begin
   return wid;
 end $$;
 
+-- Phone verification goes through Supabase Auth (SMS OTP). This copies the
+-- result to the profile only when Auth confirms the SAME number.
+create or replace function public.sync_phone_verification()
+returns boolean language plpgsql security definer set search_path = public, pg_temp
+as $$
+declare ok boolean;
+begin
+  select coalesce(u.phone_confirmed_at is not null
+                  and regexp_replace(coalesce(u.phone, ''), '^\+', '') = regexp_replace(p.phone, '^\+', ''), false)
+    into ok
+    from public.profiles p join auth.users u on u.id = p.id
+   where p.id = auth.uid();
+  update public.profiles set phone_verified = coalesce(ok, false) where id = auth.uid();
+  return coalesce(ok, false);
+end $$;
+
 create or replace function public.mark_notifications_read(p_ids uuid[] default null)
 returns integer language plpgsql security definer set search_path = public, pg_temp
 as $$
@@ -1000,6 +1028,19 @@ begin
   perform public._enqueue_notification(wr.user_id, 'withdrawal_updated',
     jsonb_build_object('status', p_status, 'amount', wr.amount, 'reason', p_reason, 'withdrawal_id', wr.id),
     'withdrawal:' || wr.id || ':' || p_status::text);
+end $$;
+
+-- Returns the encrypted IBAN to finance managers only, and records who looked.
+create or replace function public.admin_reveal_bank_details(p_withdrawal_id uuid)
+returns text language plpgsql security definer set search_path = public, pg_temp
+as $$
+declare enc text;
+begin
+  perform public._require_role('manager');
+  select iban_encrypted into enc from public.withdrawal_requests where id = p_withdrawal_id;
+  if not found then raise exception 'withdrawal_not_found' using errcode = 'P0002'; end if;
+  perform public._audit('bank_details_viewed', 'withdrawal_request', p_withdrawal_id::text);
+  return enc;
 end $$;
 
 create or replace function public.admin_wallet_adjustment(p_member_id uuid, p_amount numeric, p_credit boolean, p_reason text)
@@ -1257,7 +1298,8 @@ begin
 end $$;
 
 create or replace function public.complete_notification(
-  p_id uuid, p_outcome public.notification_status, p_provider_id text default null, p_error text default null)
+  p_id uuid, p_outcome public.notification_status, p_provider_id text default null, p_error text default null,
+  p_permanent boolean default false)
 returns void language plpgsql security definer set search_path = public, pg_temp
 as $$
 begin
@@ -1268,7 +1310,7 @@ begin
     update public.notification_logs set status = 'skipped', last_error = p_error, locked_at = null where id = p_id;
   else
     update public.notification_logs
-       set status = case when attempts >= max_attempts then 'failed'::public.notification_status
+       set status = case when p_permanent or attempts >= max_attempts then 'failed'::public.notification_status
                          else 'pending'::public.notification_status end,
            last_error = p_error, locked_at = null,
            next_attempt_at = now() + make_interval(mins => least(120, power(2, attempts)::integer))
@@ -1398,6 +1440,10 @@ revoke insert, update, delete, truncate on all tables in schema public from auth
 grant select on all tables in schema public to authenticated;
 
 grant update (full_name, phone, locale) on public.profiles to authenticated;
+revoke select on public.withdrawal_requests from authenticated;
+grant select (id, user_id, amount, bank_name, account_holder, iban_last4, status, rejection_reason,
+              payment_reference, admin_note, reviewed_by, reviewed_at, paid_at, created_at, updated_at)
+  on public.withdrawal_requests to authenticated;
 grant update (email_enabled, whatsapp_enabled, notify_new_task, notify_reminders, notify_reviews,
               notify_rewards, notify_withdrawals) on public.notification_preferences to authenticated;
 grant insert, update, delete on public.tasks to authenticated;           -- RLS: managers only
@@ -1422,6 +1468,7 @@ grant execute on function public.open_assignment(uuid, boolean)                 
 grant execute on function public.submit_task(uuid, boolean, smallint, smallint, text, text, smallint, text) to authenticated;
 grant execute on function public.request_withdrawal(numeric, text, text, text, text) to authenticated;
 grant execute on function public.mark_notifications_read(uuid[])                 to authenticated;
+grant execute on function public.sync_phone_verification()                       to authenticated;
 
 grant execute on function public.admin_review_submission(uuid, public.submission_status, text) to authenticated;
 grant execute on function public.admin_credit_reward(uuid)                        to authenticated;
@@ -1431,6 +1478,7 @@ grant execute on function public.admin_review_tiktok_change(uuid, boolean, text)
 grant execute on function public.admin_set_tiktok_username(uuid, text, text)     to authenticated;
 grant execute on function public.admin_update_withdrawal(uuid, public.withdrawal_status, text, text, text) to authenticated;
 grant execute on function public.admin_wallet_adjustment(uuid, numeric, boolean, text) to authenticated;
+grant execute on function public.admin_reveal_bank_details(uuid)                 to authenticated;
 grant execute on function public.admin_set_distribution(uuid, text)              to authenticated;
 grant execute on function public.admin_dashboard_stats()                         to authenticated;
 
@@ -1439,7 +1487,7 @@ grant execute on function public.process_task_distribution(uuid) to service_role
 grant execute on function public.process_due_distributions(integer) to service_role;
 grant execute on function public.enqueue_due_reminders(integer) to service_role;
 grant execute on function public.claim_notifications(integer) to service_role;
-grant execute on function public.complete_notification(uuid, public.notification_status, text, text) to service_role;
+grant execute on function public.complete_notification(uuid, public.notification_status, text, text, boolean) to service_role;
 
 -- trigger functions must stay executable for the owner only (they run as definer)
 grant execute on function public.normalize_tiktok_username(text), public.is_valid_tiktok_username(text) to service_role;

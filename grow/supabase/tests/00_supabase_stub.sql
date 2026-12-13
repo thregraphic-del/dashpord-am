@@ -13,6 +13,8 @@ create table if not exists auth.users (
   email              text unique,
   raw_user_meta_data jsonb,
   email_confirmed_at timestamptz,
+  phone              text,
+  phone_confirmed_at timestamptz,
   created_at         timestamptz default now()
 );
 

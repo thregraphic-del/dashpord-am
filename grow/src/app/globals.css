@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+  --color-brand-950: #022c22;
+  --color-sprout: #a3e635;
+  --color-ink: #0f172a;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-slate-50 text-ink antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+  input, select, textarea { font: inherit; }
+  /* numbers & codes stay left-to-right inside RTL text */
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm shadow-sm transition
+    placeholder:text-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 focus:outline-none
+    disabled:bg-slate-100 aria-invalid:border-rose-400;
+}
+@utility label { @apply mb-1.5 block text-sm font-semibold text-slate-700; }
+@utility hint { @apply mt-1 text-xs text-slate-500; }
+@utility card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm; }
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition
+    disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary { @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700; }
+@utility btn-secondary { @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-50; }
+@utility btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+@utility btn-ghost { @apply btn text-slate-700 hover:bg-slate-100; }
+@utility btn-sm { @apply px-3 py-1.5 text-xs; }
+@utility table-wrap { @apply overflow-x-auto; }
+
+@layer components {
+  .table { @apply w-full text-sm; }
+  .table th { @apply border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-start text-xs font-bold whitespace-nowrap text-slate-500; }
+  .table td { @apply border-b border-slate-100 px-3 py-3 align-middle; }
+  .table tr:last-child td { @apply border-b-0; }
+}
